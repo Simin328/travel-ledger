@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>12/17-12/27 东南亚之旅记账本 · 敏敏&翔翔</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background: #f3f5f9;
+      padding: 1rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .app-container {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem 1.2rem 2rem;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #1e293b;
+      margin-bottom: 0.2rem;
+      flex-wrap: wrap;
+    }
+    .creator {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #64748b;
+      background: #f0f4fe;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+    }
+    .subhead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.4rem;
+      color: #64748b;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #e9eef3;
+      padding-bottom: 0.75rem;
+    }
+    .collab-badge {
+      background: #eaf3ff;
+      color: #1e4e8c;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+    }
+    .rate-panel {
+      background: #f8fafd;
+      border-radius: 18px;
+      padding: 1.2rem 1rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 1.2rem;
+      border: 1px solid #dde4ed;
+    }
+    .rate-item {
+      flex: 1 1 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .rate-item label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #4a5d73;
+    }
+    .rate-input-wrap {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 14px;
+      border: 1px solid #cfdae8;
+      padding: 0 0.75rem;
+      transition: 0.15s;
+    }
+    .rate-input-wrap:focus-within {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+    .rate-input-wrap span {
+      font-size: 0.9rem;
+      color: #62748c;
+      font-weight: 500;
+    }
+    .rate-input-wrap input {
+      border: none;
+      background: transparent;
+      padding: 0.65rem 0.4rem;
+      font-size: 1rem;
+      width: 100%;
+      font-weight: 500;
+      color: #0f1e2e;
+      outline: none;
+    }
+    .rate-note {
+      font-size: 0.7rem;
+      color: #7e8ea3;
+      margin-top: 2px;
+    }
+    .add-section {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 0.8rem 0.2rem 0.2rem;
+      margin-bottom: 2rem;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+    }
+    .field {
+      flex: 1 1 140px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #52677e;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .field input, .field select {
+      background: #f9fcff;
+      border: 1px solid #d2dfec;
+      border-radius: 14px;
+      padding: 0.7rem 0.9rem;
+      font-size: 0.9rem;
+      color: #102a41;
+      outline: none;
+      transition: 0.15s;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus {
+      border-color: #2563eb;
+      background: white;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+    }
+    .field button {
+      background: #1e293b;
+      border: none;
+      color: white;
+      font-weight: 600;
+      padding: 0.7rem 1.8rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+      height: fit-content;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    .field button:hover {
+      background: #0f172a;
+      transform: scale(1.01);
+    }
+    .field button:active {
+      transform: scale(0.98);
+    }
+    .expense-list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.2rem 0 0.6rem;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .expense-list-header h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .total-summary {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      background: #f1f6fe;
+      padding: 0.5rem 1rem;
+      border-radius: 40px;
+      color: #1e4e8c;
+    }
+    .total-summary span {
+      font-weight: 700;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1px solid #e2eaf2;
+      background: white;
+      margin-top: 0.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 0.85rem;
+    }
+    th {
+      text-align: left;
+      padding: 1rem 0.8rem;
+      background: #f7faff;
+      font-weight: 600;
+      color: #2f4055;
+      border-bottom: 1px solid #d9e2ec;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    td {
+      padding: 0.85rem 0.8rem;
+      border-bottom: 1px solid #edf2f8;
+      color: #1f3347;
+      vertical-align: middle;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .expense-desc {
+      font-weight: 500;
+    }
+    .badge-currency {
+      display: inline-block;
+      background: #eef3f9;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #385e8a;
+      margin-left: 6px;
+    }
+    .delete-btn {
+      background: none;
+      border: none;
+      color: #9aaec5;
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 0.2rem 0.6rem;
+      border-radius: 30px;
+      transition: 0.15s;
+      line-height: 1;
+    }
+    .delete-btn:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+    .empty-message {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #90a3b9;
+      font-size: 0.9rem;
+      background: #fbfdff;
+    }
+    .person-tag {
+      font-size: 0.7rem;
+      background: #e6f0ff;
+      border-radius: 30px;
+      padding: 0.15rem 0.6rem;
+      color: #1a4b8c;
+      font-weight: 500;
+      display: inline-block;
+    }
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      color: #859bb3;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .sync-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sync-indicator::before {
+      content: "●";
+      color: #22c55e;
+      font-size: 0.6rem;
+    }
+    @media (max-width: 600px) {
+      .app-container { padding: 1rem; }
+      h1 { font-size: 1.3rem; }
+      .form-row { flex-direction: column; align-items: stretch; }
+      .field { flex: 1 1 auto; }
+      .field button { width: 100%; padding: 0.8rem; }
+      .rate-panel { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+  <h1>
+    ✈️ 12/17-12/27 东南亚之旅记账本
+    <span class="creator">敏敏&翔翔</span>
+  </h1>
+  <div class="subhead">
+    <div class="collab-badge">
+      <span>👥 敏敏 & 翔翔 共同编辑</span>
+    </div>
+    <div class="sync-indicator">自动同步 (本地演示)</div>
+  </div>
+
+  <!-- 汇率面板：支付宝当日汇率 (手动更新) -->
+  <div class="rate-panel">
+    <div class="rate-item">
+      <label>🇲🇾 马币 (MYR) → 人民币</label>
+      <div class="rate-input-wrap">
+        <span>1 MYR =</span>
+        <input type="number" id="rateMYRtoCNY" value="1.60" step="0.001" min="0.001">
+        <span>CNY</span>
+      </div>
+      <div class="rate-note">按当日支付宝汇率填写</div>
+    </div>
+    <div class="rate-item">
+      <label>🇮🇩 印尼盾 (IDR) → 人民币</label>
+      <div class="rate-input-wrap">
+        <span>1000 IDR =</span>
+        <input type="number" id="rateIDRtoCNY" value="0.36" step="0.001" min="0.001">
+        <span>CNY</span>
+      </div>
+      <div class="rate-note">按当日支付宝汇率填写 (1000印尼盾约合人民币)</div>
+    </div>
+  </div>
+
+  <!-- 添加支出表单 -->
+  <div class="add-section">
+    <div class="form-row">
+      <div class="field">
+        <label>描述</label>
+        <input type="text" id="descInput" placeholder="晚餐 / 打车 / 门票..." maxlength="40">
+      </div>
+      <div class="field">
+        <label>金额</label>
+        <input type="number" id="amountInput" placeholder="0.00" step="0.01" min="0.01">
+      </div>
+      <div class="field">
+        <label>币种</label>
+        <select id="currencySelect">
+          <option value="MYR">🇲🇾 马币 (MYR)</option>
+          <option value="CNY">🇨🇳 人民币 (CNY)</option>
+          <option value="IDR">🇮🇩 印尼盾 (IDR)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>支付人</label>
+        <select id="payerSelect">
+          <option value="敏敏">👩 敏敏</option>
+          <option value="翔翔">👩 翔翔</option>
+        </select>
+      </div>
+      <div class="field">
+        <button id="addBtn">+ 添加支出</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 支出明细表头 + 汇总 -->
+  <div class="expense-list-header">
+    <h2>📋 支出明细</h2>
+    <div class="total-summary" id="totalSummary">
+      <span>总支出 ≈ ¥0.00</span>
+    </div>
+  </div>
+
+  <!-- 明细表格 -->
+  <div class="table-wrapper">
+    <table id="expenseTable">
+      <thead>
+        <tr>
+          <th>描述</th>
+          <th>金额</th>
+          <th>币种</th>
+          <th>支付人</th>
+          <th>≈ 人民币 (CNY)</th>
+          <th style="text-align: center;">操作</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <!-- 动态渲染 -->
+      </tbody>
+    </table>
+    <div id="emptyMessage" class="empty-message">还没有支出，添加第一笔吧 ✨</div>
+  </div>
+  <div class="footer-note">
+    <span>汇率可手动调整，依据消费当天支付宝汇率</span>
+    <span>👥 敏敏 & 翔翔 共享账本 (本地模拟)</span>
+  </div>
+</div>
+<script>
+  (function(){
+    // ---------- 状态管理 ----------
+    let expenses = [];
+
+    const rateMYREl = document.getElementById('rateMYRtoCNY');
+    const rateIDREl = document.getElementById('rateIDRtoCNY');
+    const descInput = document.getElementById('descInput');
+    const amountInput = document.getElementById('amountInput');
+    const currencySelect = document.getElementById('currencySelect');
+    const payerSelect = document.getElementById('payerSelect');
+    const addBtn = document.getElementById('addBtn');
+    const tableBody = document.getElementById('tableBody');
+    const emptyMessage = document.getElementById('emptyMessage');
+    const totalSummary = document.getElementById('totalSummary');
+
+    // ---------- 折算成人民币 ----------
+    function convertToCNY(amount, currency) {
+      if (currency === 'CNY') return amount;
+      if (currency === 'MYR') {
+        const rate = parseFloat(rateMYREl.value) || 1.60;
+        return amount * rate;
+      }
+      if (currency === 'IDR') {
+        const ratePer1000 = parseFloat(rateIDREl.value) || 0.36;
+        return amount * (ratePer1000 / 1000);
+      }
+      return 0;
+    }
+
+    function formatNumber(num) {
+      return num.toFixed(2);
+    }
+
+    function getRateText(currency) {
+      if (currency === 'MYR') {
+        return `1 MYR = ${parseFloat(rateMYREl.value || 1.60).toFixed(3)} CNY`;
+      } else if (currency === 'IDR') {
+        return `1000 IDR = ${parseFloat(rateIDREl.value || 0.36).toFixed(3)} CNY`;
+      }
+      return '';
+    }
+
+    // ---------- 渲染表格 ----------
+    function render() {
+      tableBody.innerHTML = '';
+
+      if (expenses.length === 0) {
+        emptyMessage.style.display = 'block';
+      } else {
+        emptyMessage.style.display = 'none';
+      }
+
+      let totalCNY = 0;
+
+      expenses.forEach(exp => {
+        const cnyValue = convertToCNY(exp.amount, exp.currency);
+        totalCNY += cnyValue;
+
+        const row = document.createElement('tr');
+        row.dataset.id = exp.id;
+
+        // 描述
+        const descCell = document.createElement('td');
+        descCell.className = 'expense-desc';
+        descCell.textContent = exp.description || '(未命名)';
+        row.appendChild(descCell);
+
+        // 金额
+        const amountCell = document.createElement('td');
+        amountCell.textContent = formatNumber(exp.amount);
+        row.appendChild(amountCell);
+
+        // 币种
+        const currencyCell = document.createElement('td');
+        let currencyLabel = '';
+        if (exp.currency === 'MYR') currencyLabel = '🇲🇾 MYR';
+        else if (exp.currency === 'CNY') currencyLabel = '🇨🇳 CNY';
+        else if (exp.currency === 'IDR') currencyLabel = '🇮🇩 IDR';
+        currencyCell.innerHTML = `<span class="badge-currency">${currencyLabel}</span>`;
+        row.appendChild(currencyCell);
+
+        // 支付人 (敏敏 / 翔翔) —— 两位女生都用 👩
+        const payerCell = document.createElement('td');
+        payerCell.innerHTML = `<span class="person-tag">👩 ${exp.payer}</span>`;
+        row.appendChild(payerCell);
+
+        // 折合人民币
+        const cnyCell = document.createElement('td');
+        cnyCell.textContent = `¥ ${formatNumber(cnyValue)}`;
+        cnyCell.style.fontWeight = '500';
+        if (exp.currency !== 'CNY') {
+          const rateHint = document.createElement('div');
+          rateHint.style.fontSize = '0.65rem';
+          rateHint.style.color = '#7e93ab';
+          rateHint.textContent = getRateText(exp.currency);
+          cnyCell.appendChild(rateHint);
+        }
+        row.appendChild(cnyCell);
+
+        // 操作 (删除)
+        const actionCell = document.createElement('td');
+        actionCell.style.textAlign = 'center';
+        const delBtn = document.createElement('button');
+        delBtn.className = 'delete-btn';
+        delBtn.innerHTML = '✕';
+        delBtn.setAttribute('aria-label', '删除');
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteExpense(exp.id);
+        });
+        actionCell.appendChild(delBtn);
+        row.appendChild(actionCell);
+
+        tableBody.appendChild(row);
+      });
+
+      totalSummary.innerHTML = `<span>总支出 ≈ ¥${formatNumber(totalCNY)}</span>`;
+    }
+
+    // ---------- 添加支出 ----------
+    function addExpense() {
+      const description = descInput.value.trim();
+      const amount = parseFloat(amountInput.value);
+      const currency = currencySelect.value;
+      const payer = payerSelect.value;
+
+      if (!description) {
+        alert('请输入支出描述');
+        return;
+      }
+      if (isNaN(amount) || amount <= 0) {
+        alert('请输入有效的金额 (大于0)');
+        return;
+      }
+
+      const newExpense = {
+        id: Date.now() + Math.floor(Math.random() * 1000),
+        description: description,
+        amount: amount,
+        currency: currency,
+        payer: payer,
+      };
+
+      expenses.push(newExpense);
+      render();
+
+      descInput.value = '';
+      amountInput.value = '';
+      descInput.focus();
+    }
+
+    // ---------- 删除支出 ----------
+    function deleteExpense(id) {
+      expenses = expenses.filter(exp => exp.id !== id);
+      render();
+    }
+
+    // ---------- 汇率变化重绘 ----------
+    function onRateChange() {
+      render();
+    }
+
+    // ---------- 初始化事件监听 ----------
+    addBtn.addEventListener('click', addExpense);
+    amountInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addExpense();
+      }
+    });
+    descInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        amountInput.focus();
+      }
+    });
+
+    rateMYREl.addEventListener('input', onRateChange);
+    rateIDREl.addEventListener('input', onRateChange);
+
+    // ---------- 预置演示数据 ----------
+    function initDemoData() {
+      expenses = [
+        { id: 1001, description: '吉隆坡机场打车', amount: 85.50, currency: 'MYR', payer: '敏敏' },
+        { id: 1002, description: '巴厘岛晚餐', amount: 250000, currency: 'IDR', payer: '翔翔' },
+        { id: 1003, description: '电话卡 (中国城)', amount: 45.00, currency: 'CNY', payer: '翔翔' },
+        { id: 1004, description: '马六甲民宿', amount: 230.00, currency: 'MYR', payer: '敏敏' },
+      ];
+      render();
+    }
+
+    initDemoData();
+  })();
+</script>
+</body>
+</html>
